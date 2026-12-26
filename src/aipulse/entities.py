@@ -40,9 +40,14 @@ COMPANIES = {
     "Together AI": ["together ai"],
     "SpaceX": ["spacex"],
     "Qualcomm": ["qualcomm"],
+    "SoftBank": ["softbank"],
+    "Cohere": ["cohere"],
+    "Tencent": ["tencent"],
+    "Zhipu AI": ["zhipu ai", "zhipu"],
+    "Perplexity": ["perplexity"],
 }
 MODEL_FAMILIES = [
-    ("OpenAI", r"gpt-\d+(?:\.\d+)?(?:[ -](?:turbo|mini|cyber|sol|terra|luna))?"),
+    ("OpenAI", r"gpt-\d+(?:\.\d+)?(?:[ -](?:turbo|mini|cyber|sol|terra|luna|astra))?"),
     ("Anthropic", r"claude (?:fable|mythos|opus|sonnet|haiku)(?: \d+(?:\.\d+)?)?"),
     ("Google", r"gemini \d+(?:\.\d+)?(?: (?:pro|flash|ultra))?"),
     ("xAI", r"grok \d+(?:\.\d+)?"),
@@ -51,6 +56,10 @@ MODEL_FAMILIES = [
     ("DeepSeek", r"deepseek[ -][vr]\d+(?:\.\d+)?"),
     ("Alibaba", r"qwen ?\d+(?:\.\d+)?"),
     ("OpenAI", r"\bo[1-9](?:-mini|-pro)?"),
+    ("Google", r"gemini helium"),
+    ("Meta", r"muse (?:glimmer|spark)(?: \d+(?:\.\d+)?)?"),
+    ("Zhipu AI", r"glm-\d+(?:\.\d+)?"),
+    ("Tencent", r"hy\d+(?:\.\d+)?"),
 ]
 _COMPANY_RES = sorted(
     ((re.compile(r"\b" + re.escape(alias) + r"\b"), name)
@@ -75,8 +84,8 @@ def _pretty_model(raw):
     raw = re.sub(r"^(qwen)(\d)", r"\1 \2", raw).replace("deepseek-", "deepseek ")
     words = []
     for word in raw.split():
-        if word.startswith("gpt-"):
-            words.append("GPT-" + word[4:])
+        if word.startswith(("gpt-", "glm-")):
+            words.append(word[:4].upper() + word[4:])
         elif word == "deepseek":
             words.append("DeepSeek")
         elif re.match(r"^[kvr]\d", word):
