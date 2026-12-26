@@ -28,7 +28,7 @@ CUES = {
                       "frontier model", "reasoning model", "parameters", "context window"],
     Category.CHIPS: ["chip", "gpu", "nvidia", "amd", "tpu", "semiconductor", "foundry",
                      "tsmc", "hbm", "blackwell", "rubin", "h100", "h200", "gb300",
-                     "data center", "datacenter", "compute", "wafer"],
+                     "data center", "data centre", "datacenter", "compute", "wafer"],
     Category.FUNDING: ["funding", "raises", "raised", "series a", "series b", "series c",
                        "valuation", "ipo", "investors", "venture", "acquisition",
                        "acquires", "round", "seed"],
